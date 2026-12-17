@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 
 import moviesApi from "apis/movies";
+import { Search } from "neetoicons";
 import { Input } from "neetoui";
 
 const MoviesList = () => {
@@ -23,8 +24,12 @@ const MoviesList = () => {
   fetchMovies();
 
   return (
-    <div>
-      <Input className="m-14" onChange={handleChange} />
+    <div className="flex-col items-center">
+      <Input
+        className="neeto-ui-rounded m-14 border-[#ddd] bg-white"
+        prefix={<Search className="neeto-ui-text-gray-50" />}
+        onChange={handleChange}
+      />
     </div>
   );
 };
