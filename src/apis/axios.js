@@ -51,14 +51,15 @@ const requestInterceptors = () => {
   );
 };
 
-const intiliazeAxios = () => {
+const initializeAxios = () => {
   axios.defaults.baseURL = "http://www.omdbapi.com/";
   axios.defaults.params = {
-    apikey: import.meta.env.REACT_APP_OMDB_API_KEY,
+    i: "tt3896198",
+    apikey: process.env.REACT_APP_OMDB_API_KEY,
   };
   setUpHeaders();
   requestInterceptors();
   responseInterceptors();
 };
 
-export default intiliazeAxios;
+export default initializeAxios;
