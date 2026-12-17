@@ -1,5 +1,6 @@
 import axios from "axios";
-import { keysToCamelCase, serializeKeysToSnakeCase } from "neetocist";
+import camelcaseKeys from "camelcase-keys";
+import { serializeKeysToSnakeCase } from "neetocist";
 import { Toastr } from "neetoui";
 import { evolve } from "ramda";
 
@@ -26,7 +27,11 @@ const showErrorToastr = error => {
 };
 
 const transformResponseKeysToCamelCase = response => {
-  if (response.data) response.data = keysToCamelCase(response.data);
+  if (response.data) {
+    response.data = camelcaseKeys(response.data, {
+      deep: true,
+    });
+  }
 };
 
 const responseInterceptors = () => {
@@ -54,7 +59,7 @@ const requestInterceptors = () => {
 const initializeAxios = () => {
   axios.defaults.baseURL = "http://www.omdbapi.com/";
   axios.defaults.params = {
-    i: "tt3896198",
+    s: "doraemon",
     apikey: process.env.REACT_APP_OMDB_API_KEY,
   };
   setUpHeaders();
