@@ -1,26 +1,26 @@
 import { useState } from "react";
 
-import moviesApi from "apis/movies";
+import PageLoader from "components/commons/PageLoader";
+import { useFetchMovies } from "hooks/reactQuery/useMoviesApi";
 import { Button, Typography, Modal } from "neetoui";
 
 import MovieDetails from "./MovieDetails";
 
 const MovieCard = ({ poster, title, type, year, imdbId }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [movie, setMovie] = useState({});
+
+  const params = {
+    s: "",
+    i: imdbId,
+  };
+
+  const { data: movie = {}, isLoading } = useFetchMovies(params, {
+    enabled: isOpen,
+  });
+
   const typePascalCase = type.charAt(0).toUpperCase() + type.slice(1);
   const handleClick = async () => {
-    const params = {
-      s: "",
-      i: imdbId,
-    };
-    try {
-      const response = await moviesApi.fetch(params);
-      setMovie(response);
-      setIsOpen(true);
-    } catch (error) {
-      console.log(error);
-    }
+    setIsOpen(true);
   };
 
   return (
@@ -49,7 +49,7 @@ const MovieCard = ({ poster, title, type, year, imdbId }) => {
         />
       </div>
       <Modal isOpen={isOpen} size="large" onClose={() => setIsOpen(false)}>
-        {isOpen && <MovieDetails {...movie} />}
+        {isLoading ? <PageLoader /> : <MovieDetails {...movie} />}
       </Modal>
     </>
   );
