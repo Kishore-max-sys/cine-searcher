@@ -3,11 +3,13 @@ import { useState } from "react";
 import PageLoader from "components/commons/PageLoader";
 import { useFetchMovies } from "hooks/reactQuery/useMoviesApi";
 import { Button, Typography, Modal } from "neetoui";
+import useViewHistoryStore from "stores/useViewHistoryStore";
 
 import MovieDetails from "./MovieDetails";
 
 const MovieCard = ({ poster, title, type, year, imdbId }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const addMovie = useViewHistoryStore(store => store.addMovie);
 
   const params = {
     s: "",
@@ -20,6 +22,7 @@ const MovieCard = ({ poster, title, type, year, imdbId }) => {
 
   const typePascalCase = type.charAt(0).toUpperCase() + type.slice(1);
   const handleClick = async () => {
+    addMovie(movie);
     setIsOpen(true);
   };
 

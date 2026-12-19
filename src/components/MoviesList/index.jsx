@@ -9,7 +9,6 @@ import { Input, Typography } from "neetoui";
 import { useHistory } from "react-router";
 import routes from "routes";
 import buildUrl from "src/utils.js/url";
-import useSearchHistoryStore from "stores/useSearchHistoryStore";
 
 import MovieCard from "./MovieCard";
 
@@ -17,8 +16,6 @@ const MoviesList = () => {
   const { s: searchTerm = "" } = useQueryParams();
   const history = useHistory();
   const [searchKey, setSearchKey] = useState(searchTerm);
-
-  const addSearchText = useSearchHistoryStore(store => store.addSearchText);
 
   const moviesParams = { s: searchTerm.trim() || "doraemon" };
   const { data: { search: movies = [], error } = {}, isLoading } =
@@ -30,8 +27,6 @@ const MoviesList = () => {
     };
 
     setSearchKey(value);
-
-    addSearchText(value);
 
     history.replace(buildUrl(routes.movies, queryParams));
   });
